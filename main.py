@@ -66,6 +66,14 @@ def sort_result(original: dict, template: list) -> collections.OrderedDict:
 
 
 def main() -> None:
+    if not SRC_DIR.exists() or SRC_DIR.is_file():
+        print('The directory specified does not exist.')
+        return
+
+    if not TRANSLATIONS_DIR.exists() or TRANSLATIONS_DIR.is_file():
+        print('Suroi is not found in the directory specified!')
+        return
+
     with (TRANSLATIONS_DIR / 'en.hjson').open('r') as f:
         en = hjson.loads(f.read())
 
